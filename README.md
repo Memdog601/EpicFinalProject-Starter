@@ -1,193 +1,103 @@
-# Java EPIC Final Project Starter
+# Epic Java Final Project
 
-Welcome to the **Java EPIC Final Project**.
+A console-based Java adventure game developed incrementally for ECPI's Java coursework. The application currently supports player profiles, game theme selection, and creation and viewing of multiple characters.
 
-In this project you will build a multi-class Java application over several weeks while using **GitHub to track your development progress**.
+## Week 2 — Classes and Objects Foundation
 
-This repository includes starter code, project structure, and workflow guidance to help you build your final program step-by-step.
+**Branch:** `week2-core-actions`
 
----
+Week 2 introduces object-oriented programming and collection management:
 
-# Project Goal
+- `Character` objects created with a constructor accepting a name and power level.
+- Private character fields (`name`, `power`) with getters and setters.
+- An `ArrayList<Character>` in `Game` that stores multiple characters during a run.
+- Menu option **5** creates a character and validates that power is nonnegative.
+- Menu option **6** displays saved characters and their total count.
+- Existing player and theme features remain available.
 
-Create a **multi-class Java console application** such as:
+### Main menu
 
-• a game  
-• a simulator  
-• an interactive system  
+| Option | Action |
+|---|---|
+| 1 | Create Player |
+| 2 | Choose Game Theme |
+| 3 | View Player |
+| 4 | Start Action (placeholder for future gameplay) |
+| 5 | Create Character |
+| 6 | View Characters |
+| 7 | Exit |
 
-Your project should grow each week as you apply new Java concepts from the course.
+### Example output
 
-The goal is not to build everything at once, but to **develop your program incrementally**.
+```text
+Enter your choice: 5
+Enter character name: Warrior
+Enter character power (0 or higher): 80
+Character created: Character: Warrior | Power: 80
 
----
+Enter your choice: 5
+Enter character name: Mage
+Enter character power (0 or higher): 95
+Character created: Character: Mage | Power: 95
 
-# Quick Start
-
-Follow these steps to begin your project:
-
-1. **Fork this repository** to your own GitHub account.
-2. **Clone your fork** to your computer.
-3. Open the project in **Eclipse**.
-4. Run `Main.java` to confirm the starter code works.
-5. Create your **Week 1 branch**.
-6. Begin implementing your weekly deliverables.
-
----
-# Weekly Instructions
-
-[Week 1 - Deliverable Instructions](docs/week1-deliverables.md)
-
-[Week 2 - Deliverable Instructions](docs/week2-deliverables.md)
-
-[Week 3 - Deliverable Instructions](docs/week3-deliverables.md)
-
-[Week 4 - Deliverable Instructions](docs/week4-deliverables.md)
-
-[Week 5 - Deliverable Instructions](docs/final-build.md)
-
----
-
-# Weekly Workflow
-
-Each week you will:
-
-1. Create a new **branch**
-2. Develop your project features
-3. Commit your work
-4. Push your changes to GitHub
-5. Submit your branch in Canvas
-
-This workflow allows your instructor to:
-
-• see your development progress  
-• review your code changes  
-• track how your project evolves  
-
----
-
-# Weekly Branch Names
-
-Use the following branch names for each deliverable:
-```
-week1-structure
-week2-core-actions
-week3-collections
-week4-game-logic
-final-build
+Enter your choice: 6
+========================================
+SAVED CHARACTERS
+========================================
+1. Character: Warrior | Power: 80
+2. Character: Mage | Power: 95
+Total characters: 2
 ```
 
-Do **not work directly in the `main` branch** until the final submission.
+The character list is stored **in memory only** and resets when the program exits.
 
----
+## Week 1 — Foundation
 
-# Weekly Development Process
+The starter project established the entry point, a console menu, player creation, and theme selection. Players can choose **Fantasy Dungeon**, **Cyber Hacker**, or **Space Explorer**. The Start Action option currently displays a theme-based introductory message rather than full gameplay.
 
-Detailed instructions for the GitHub workflow are located here:
-```docs/github-survival-guide.md```
+## Source files
 
-This guide walks you through:
+| File | Responsibility |
+|---|---|
+| `Main.java` | Starts the game |
+| `Game.java` | Menu, input flow, player management, and character collection |
+| `Character.java` | Character fields, constructor, accessors, and summary |
+| `Player.java` | Player name, level, and selected game mode |
+| `GameMode.java` | Available game themes |
+| `Mission.java` | Mission title and completion state; groundwork for future features |
+| `Utils.java` | Reusable input validation and console formatting |
 
-• forking  
-• cloning  
-• creating branches  
-• committing code  
-• pushing to GitHub  
+## Running the project
 
----
+1. Open the existing **EpicFinalProject-Starter** project in Eclipse.
+2. Keep the seven `.java` files together in `src` (the default package), as in the current project.
+3. Right-click `Main.java` and choose **Run As → Java Application**.
+4. Select option 1 to create a player, or option 5 to create characters.
+5. Select option 6 to display saved characters; select 7 to exit.
 
-# Important Starter Code Notes
+Alternatively, from a terminal with a JDK installed, run from the directory containing the source files:
 
-You may **add new classes and methods as needed**, but you should NOT:
-
-- remove `Main.java`
-- remove `Game.java`
-- rename existing starter files
-- delete the starter structure
-
-Your job is to **extend the system**, not rebuild it.
-
----
-
-# Submit Your Deliverable in Canvas
-
-Your Canvas submission must include:
-
-- GitHub repository link 
-  - Screenshots of the program running should be available in the screenshots folder
-  - Please name the screenshots appropriately
-    
-- Branch name used for the deliverable  
-- Short description of your progress  
-
-Example submission:
-```
-Repository:
-https://github.com/yourusername/java-final-project
-
-Branch:
-week1-structure
-
-Description:
-Created main menu and game loop.
-Added GameMode class.
-Program compiles and runs.
+```bash
+javac *.java
+java Main
 ```
 
----
+## Week 2 validation and submission
 
-# Commit Expectations
+Verified in the Eclipse console: creating **Warrior (80)** and **Mage (95)**, listing both saved characters, reporting `Total characters: 2`, and exiting successfully.
 
-Your repository should show **consistent progress throughout the week**.
+Submission checklist:
 
-Minimum commits per week:
-```**3 commits**```
+- [ ] Work is committed on branch `week2-core-actions`
+- [ ] At least three commits have been made for Week 2
+- [ ] Actual Eclipse screenshot is saved at `screenshots/week2-progress.png`
+- [ ] Branch and screenshot are pushed to GitHub
+- [ ] Canvas submission includes repository link, branch name, screenshot, and a short progress description
 
-Example commit history:
-- Created project structure
-- Added Player class
-- Implemented game loop
+### Suggested progress description
 
+> Expanded the Java game to manage Character objects using an ArrayList. Character fields are private and accessible through getters and setters, and characters are constructed from user input. Added menu options to create and display characters. Tested with two characters and confirmed that both appear in the saved-character list.
 
-Avoid committing everything at the last minute.
+## Next steps
 
-GitHub should show the **development process**, not just the final result.
-
----
-
-# Recommended Folder Structure
-```
-src/ → Java source files
-docs/ → design notes and reflections
-screenshots/ → screenshots of your progress
-```
-
----
-
-# Running the Program
-
-To run the project:
-
-1. Open the project in Eclipse
-2. Locate `Main.java`
-3. Run the program
-
-The application should launch in the console.
-
----
-
-# Final Submission
-
-Your final submission must include:
-
-- Completed project in the `main` branch  
-- Final screenshot or demo in the screenshots folder
-- All required project features implemented  
-
----
-
-
-
-Build your project step-by-step, test frequently, and commit your progress regularly.
-
-Good luck and have fun building your EPIC project.
+Future work may expand missions, inventory, and theme-specific gameplay. These are not implemented as full game features yet.
