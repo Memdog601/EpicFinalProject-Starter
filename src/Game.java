@@ -115,7 +115,25 @@ public class Game {
             System.out.println("Power cannot be negative. Character not created.");
             return;
         }
-        Character character = new Character(name, power);
+        System.out.println("1. Warrior");
+        System.out.println("2. Hacker");
+        System.out.println("3. Explorer");
+        int type = Utils.readInt(input, "Choose character type: ");
+        Character character;
+        switch (type) {
+            case 1:
+                character = new Warrior(name, power);
+                break;
+            case 2:
+                character = new Hacker(name, power);
+                break;
+            case 3:
+                character = new Explorer(name, power);
+                break;
+            default:
+                System.out.println("Invalid character type. Character not created.");
+                return;
+        }
         characters.add(character);
         System.out.println("Character created: " + character.getSummary());
     }
