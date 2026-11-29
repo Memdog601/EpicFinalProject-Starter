@@ -29,7 +29,12 @@ public class Character {
         this.power = power;
     }
 
+    public String specialAbility() {
+        return "Basic attack";
+    }
+
     public String getSummary() {
-        return "Character: " + name + " | Power: " + power;
+        return getClass().getSimpleName() + ": " + name + " | Power: " + power
+                + " | Ability: " + specialAbility();
     }
 }
