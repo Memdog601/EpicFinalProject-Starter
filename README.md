@@ -2,6 +2,19 @@
 
 A console-based Java adventure game developed incrementally for ECPI's Java coursework. The application currently supports player profiles, game theme selection, and creation and viewing of multiple characters.
 
+## Week 3 — Inheritance and Polymorphism
+
+**Branch:** `week3-collections`
+
+- Warrior, Hacker, and Explorer extend Character and override specialAbility().
+- Menu option 5 accepts name, power, and character type.
+- Menu option 6 displays each subclass's unique ability through parent references in ArrayList<Character>.
+- Warrior: Power Strike; Hacker: System Breach; Explorer: Treasure Scan.
+
+### Validation
+
+Create three characters using option 5, choosing a different type each time. Select option 6 and confirm that all three abilities and the total count appear. Select 7 to exit. Save an actual screenshot at screenshots/week3-progress.png.
+
 ## Week 2 — Classes and Objects Foundation
 
 **Branch:** `week2-core-actions`
@@ -27,7 +40,7 @@ Week 2 introduces object-oriented programming and collection management:
 | 6 | View Characters |
 | 7 | Exit |
 
-### Example output
+### Week 2 historical example output
 
 ```text
 Enter your choice: 5
@@ -62,6 +75,7 @@ The starter project established the entry point, a console menu, player creation
 | `Main.java` | Starts the game |
 | `Game.java` | Menu, input flow, player management, and character collection |
 | `Character.java` | Character fields, constructor, accessors, and summary |
+| `Warrior.java`, `Hacker.java`, `Explorer.java` | Character subclasses with unique abilities |
 | `Player.java` | Player name, level, and selected game mode |
 | `GameMode.java` | Available game themes |
 | `Mission.java` | Mission title and completion state; groundwork for future features |
@@ -70,7 +84,7 @@ The starter project established the entry point, a console menu, player creation
 ## Running the project
 
 1. Open the existing **EpicFinalProject-Starter** project in Eclipse.
-2. Keep the seven `.java` files together in `src` (the default package), as in the current project.
+2. Keep all `.java` files together in `src` (the default package), as in the current project.
 3. Right-click `Main.java` and choose **Run As → Java Application**.
 4. Select option 1 to create a player, or option 5 to create characters.
 5. Select option 6 to display saved characters; select 7 to exit.
