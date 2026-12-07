@@ -2,6 +2,22 @@
 
 A console-based Java adventure game developed incrementally for ECPI's Java coursework. The application currently supports player profiles, game theme selection, and creation and viewing of multiple characters.
 
+## Week 4 — Game Logic and State Management
+
+**Branch:** `week4-game-logic`
+
+Characters start with 100 health, level 1, and 0 XP. Option 4 starts a mission with a selected character. Exploration costs 20 health and awards 50 XP; Elite Challenge requires 75 power, costs 40 health and awards 100 XP. Every 100 XP increases the character's level. Completed missions are counted, and option 8 restores health to 100. Invalid selections and insufficient health prevent state changes. All progress is held in memory during the current run.
+
+### Test procedure
+
+1. Create a Warrior with power 80 using option 5.
+2. Choose option 4, character 1, mission 1. Expect health 80, XP 50, level 1, one completed mission.
+3. Repeat exploration. Expect health 60, XP 0, level 2, two completed missions.
+4. Choose Elite Challenge. Expect health 20, XP 0, level 3, three completed missions.
+5. Try Elite Challenge again; expect rejection and unchanged stats.
+6. Choose option 8 and character 1; expect health 100.
+7. Choose option 6 to view progress. Capture actual console evidence at `screenshots/week4-progress.png`.
+
 ## Week 3 — Inheritance and Polymorphism
 
 **Branch:** `week3-collections`
@@ -35,10 +51,11 @@ Week 2 introduces object-oriented programming and collection management:
 | 1 | Create Player |
 | 2 | Choose Game Theme |
 | 3 | View Player |
-| 4 | Start Action (placeholder for future gameplay) |
+| 4 | Start Mission |
 | 5 | Create Character |
 | 6 | View Characters |
 | 7 | Exit |
+| 8 | Recover Character |
 
 ### Week 2 historical example output
 
@@ -66,7 +83,7 @@ The character list is stored **in memory only** and resets when the program exit
 
 ## Week 1 — Foundation
 
-The starter project established the entry point, a console menu, player creation, and theme selection. Players can choose **Fantasy Dungeon**, **Cyber Hacker**, or **Space Explorer**. The Start Action option currently displays a theme-based introductory message rather than full gameplay.
+The starter project established the entry point, a console menu, player creation, and theme selection. Players can choose **Fantasy Dungeon**, **Cyber Hacker**, or **Space Explorer**. The original Week 1 Start Action option displayed a theme-based introductory message; Week 4 replaces it with missions.
 
 ## Source files
 
@@ -78,7 +95,7 @@ The starter project established the entry point, a console menu, player creation
 | `Warrior.java`, `Hacker.java`, `Explorer.java` | Character subclasses with unique abilities |
 | `Player.java` | Player name, level, and selected game mode |
 | `GameMode.java` | Available game themes |
-| `Mission.java` | Mission title and completion state; groundwork for future features |
+| `Mission.java` | Mission title, health cost, XP reward, and execution |
 | `Utils.java` | Reusable input validation and console formatting |
 
 ## Running the project
@@ -114,4 +131,4 @@ Submission checklist:
 
 ## Next steps
 
-Future work may expand missions, inventory, and theme-specific gameplay. These are not implemented as full game features yet.
+Future work may expand inventory, persistence, and additional mission types.
