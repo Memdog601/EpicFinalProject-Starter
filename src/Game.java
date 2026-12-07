@@ -26,15 +26,17 @@ public class Game {
             } else if (choice == 3) {
                 viewPlayer();
             } else if (choice == 4) {
-                runPlaceholderAction();
+                runMission();
             } else if (choice == 5) {
                 createCharacter();
             } else if (choice == 6) {
                 viewCharacters();
+            } else if (choice == 8) {
+                recoverCharacter();
             } else if (choice == 7) {
                 exitGame();
             } else {
-                System.out.println("Invalid choice. Select a number from 1 to 7.");
+                System.out.println("Invalid choice. Select a number from 1 to 8.");
             }
         }
         input.close();
@@ -46,10 +48,11 @@ public class Game {
         System.out.println("1. Create Player");
         System.out.println("2. Choose Game Theme");
         System.out.println("3. View Player");
-        System.out.println("4. Start Action");
+        System.out.println("4. Start Mission");
         System.out.println("5. Create Character");
         System.out.println("6. View Characters");
         System.out.println("7. Exit");
+        System.out.println("8. Recover Character");
         System.out.println("================================");
     }
 
@@ -95,15 +98,64 @@ public class Game {
         player.displayProfile();
     }
 
-    private void runPlaceholderAction() {
-        if (player == null) {
-            System.out.println("Create a player before starting an action.");
-        } else if (player.getGameMode() == null) {
-            System.out.println("Choose a game theme before starting an action.");
+    private Character selectCharacter() {
+        if (characters.isEmpty()) {
+            System.out.println("Create a character using option 5 first.");
+            return null;
+        }
+        viewCharacters();
+        int choice = Utils.readInt(input, "Select character number: ");
+        if (choice < 1 || choice > characters.size()) {
+            System.out.println("Invalid character selection.");
+            return null;
+        }
+        return characters.get(choice - 1);
+    }
+
+    private void runMission() {
+        Character character = selectCharacter();
+        if (character == null) {
+            return;
+        }
+        System.out.println("1. Exploration (20 health, 50 XP)");
+        System.out.println("2. Elite Challenge (40 health, 100 XP; power 75+)");
+        int choice = Utils.readInt(input, "Choose mission: ");
+        Mission mission;
+        if (choice == 1) {
+            String title = "Exploration";
+            if (player != null && player.getGameMode() != null) {
+                title = player.getGameMode().getDisplayName() + " Exploration";
+            }
+            mission = new Mission(title, 20, 50);
+        } else if (choice == 2) {
+            if (character.getPower() < 75) {
+                System.out.println("Elite Challenge requires at least 75 power.");
+                return;
+            }
+            mission = new Mission("Elite Challenge", 40, 100);
         } else {
-            System.out.println(player.getName() + " prepares for a "
-                    + player.getGameMode().getDisplayName() + " adventure!");
-            System.out.println("More gameplay features are coming in future weeks.");
+            System.out.println("Invalid mission selection.");
+            return;
+        }
+        if (!mission.execute(character)) {
+            System.out.println("Insufficient health. Recover using option 8.");
+            return;
+        }
+        Utils.printHeader("MISSION RESULTS");
+        System.out.println("Mission: " + mission.getTitle());
+        System.out.println("Ability used: " + character.specialAbility());
+        System.out.println("Mission completed successfully!");
+        System.out.println("XP Earned: " + mission.getXpReward());
+        System.out.println("Health Lost: " + mission.getHealthCost());
+        Utils.printHeader("UPDATED CHARACTER");
+        System.out.println(character.getSummary());
+    }
+
+    private void recoverCharacter() {
+        Character character = selectCharacter();
+        if (character != null) {
+            character.recover();
+            System.out.println("Health restored: " + character.getSummary());
         }
     }
 
