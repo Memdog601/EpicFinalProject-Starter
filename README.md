@@ -2,6 +2,22 @@
 
 A console-based Java adventure game developed incrementally for ECPI's Java coursework. The application currently supports player profiles, game theme selection, and creation and viewing of multiple characters.
 
+## Week 5 — Final Build
+
+Branch: `week5-final-build`
+
+The final game integrates player profiles, themes, polymorphic characters, missions, health, XP, levels, recovery and inventory. Successful exploration awards an Exploration Badge; elite challenges award an Elite Medal. Option 9 displays the selected character's inventory. Input is validated line by line and end-of-input exits cleanly. State is session-only.
+
+Run from the repository root with a JDK:
+
+```bash
+mkdir -p bin
+javac -d bin src/*.java
+java -cp bin Main
+```
+
+Test player creation, theme selection, all three character types, mission rewards, invalid input, recovery and exit. Capture a real running-program screenshot at `screenshots/final-project.png`.
+
 ## Week 4 — Game Logic and State Management
 
 **Branch:** `week4-game-logic`
@@ -56,6 +72,7 @@ Week 2 introduces object-oriented programming and collection management:
 | 6 | View Characters |
 | 7 | Exit |
 | 8 | Recover Character |
+| 9 | View Inventory |
 
 ### Week 2 historical example output
 
@@ -131,4 +148,4 @@ Submission checklist:
 
 ## Next steps
 
-Future work may expand inventory, persistence, and additional mission types.
+Future work may expand persistence and additional mission types.
