@@ -11,6 +11,10 @@ public class Character {
     private int xp = 0;
     private int level = 1;
     private int completedMissions = 0;
+    private final java.util.ArrayList<String> inventory = new java.util.ArrayList<>();
+
+    public void addReward(String item) { inventory.add(item); }
+    public String getInventory() { return inventory.isEmpty() ? "Empty" : String.join(", ", inventory); }
 
     public Character(String name, int power) {
         this.name = name;
