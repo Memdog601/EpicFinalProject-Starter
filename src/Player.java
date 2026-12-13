@@ -46,4 +46,10 @@ public class Player {
     public void setGameMode(GameMode gameMode) {
         this.gameMode = gameMode;
     }
+    public void displayProfile() {
+        Utils.printHeader("PLAYER PROFILE");
+        System.out.println("Name: " + name);
+        System.out.println("Level: " + level);
+        System.out.println("Theme: " + (gameMode == null ? "Not selected" : gameMode.getDisplayName()));
+    }
 }
