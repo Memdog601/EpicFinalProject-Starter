@@ -16,6 +16,7 @@ public class Game {
 
     public void start() {
         Utils.printHeader("Welcome to the Java EPIC Final Project");
+        try {
         while (running) {
             displayMenu();
             int choice = Utils.readInt(input, "Enter your choice: ");
@@ -31,15 +32,21 @@ public class Game {
                 createCharacter();
             } else if (choice == 6) {
                 viewCharacters();
+            } else if (choice == 9) {
+                viewInventory();
             } else if (choice == 8) {
                 recoverCharacter();
             } else if (choice == 7) {
                 exitGame();
             } else {
-                System.out.println("Invalid choice. Select a number from 1 to 8.");
+                System.out.println("Invalid choice. Select a number from 1 to 9.");
             }
         }
-        input.close();
+        } catch (java.util.NoSuchElementException e) {
+            System.out.println("Input ended. Goodbye!");
+        } finally {
+            input.close();
+        }
     }
 
     private void displayMenu() {
@@ -53,6 +60,7 @@ public class Game {
         System.out.println("6. View Characters");
         System.out.println("7. Exit");
         System.out.println("8. Recover Character");
+        System.out.println("9. View Inventory");
         System.out.println("================================");
     }
 
@@ -141,7 +149,10 @@ public class Game {
             System.out.println("Insufficient health. Recover using option 8.");
             return;
         }
+        String reward = choice == 1 ? "Exploration Badge" : "Elite Medal";
+        character.addReward(reward);
         Utils.printHeader("MISSION RESULTS");
+        System.out.println("Item earned: " + reward);
         System.out.println("Mission: " + mission.getTitle());
         System.out.println("Ability used: " + character.specialAbility());
         System.out.println("Mission completed successfully!");
@@ -149,6 +160,13 @@ public class Game {
         System.out.println("Health Lost: " + mission.getHealthCost());
         Utils.printHeader("UPDATED CHARACTER");
         System.out.println(character.getSummary());
+    }
+
+    private void viewInventory() {
+        Character character = selectCharacter();
+        if (character != null) {
+            System.out.println("Inventory: " + character.getInventory());
+        }
     }
 
     private void recoverCharacter() {
