@@ -1,193 +1,151 @@
-# Java EPIC Final Project Starter
+# Epic Java Final Project
 
-Welcome to the **Java EPIC Final Project**.
+A console-based Java adventure game developed incrementally for ECPI's Java coursework. The application currently supports player profiles, game theme selection, and creation and viewing of multiple characters.
 
-In this project you will build a multi-class Java application over several weeks while using **GitHub to track your development progress**.
+## Week 5 — Final Build
 
-This repository includes starter code, project structure, and workflow guidance to help you build your final program step-by-step.
+Branch: `week5-final-build`
 
----
+The final game integrates player profiles, themes, polymorphic characters, missions, health, XP, levels, recovery and inventory. Successful exploration awards an Exploration Badge; elite challenges award an Elite Medal. Option 9 displays the selected character's inventory. Input is validated line by line and end-of-input exits cleanly. State is session-only.
 
-# Project Goal
+Run from the repository root with a JDK:
 
-Create a **multi-class Java console application** such as:
-
-• a game  
-• a simulator  
-• an interactive system  
-
-Your project should grow each week as you apply new Java concepts from the course.
-
-The goal is not to build everything at once, but to **develop your program incrementally**.
-
----
-
-# Quick Start
-
-Follow these steps to begin your project:
-
-1. **Fork this repository** to your own GitHub account.
-2. **Clone your fork** to your computer.
-3. Open the project in **Eclipse**.
-4. Run `Main.java` to confirm the starter code works.
-5. Create your **Week 1 branch**.
-6. Begin implementing your weekly deliverables.
-
----
-# Weekly Instructions
-
-[Week 1 - Deliverable Instructions](docs/week1-deliverables.md)
-
-[Week 2 - Deliverable Instructions](docs/week2-deliverables.md)
-
-[Week 3 - Deliverable Instructions](docs/week3-deliverables.md)
-
-[Week 4 - Deliverable Instructions](docs/week4-deliverables.md)
-
-[Week 5 - Deliverable Instructions](docs/final-build.md)
-
----
-
-# Weekly Workflow
-
-Each week you will:
-
-1. Create a new **branch**
-2. Develop your project features
-3. Commit your work
-4. Push your changes to GitHub
-5. Submit your branch in Canvas
-
-This workflow allows your instructor to:
-
-• see your development progress  
-• review your code changes  
-• track how your project evolves  
-
----
-
-# Weekly Branch Names
-
-Use the following branch names for each deliverable:
-```
-week1-structure
-week2-core-actions
-week3-collections
-week4-game-logic
-final-build
+```bash
+mkdir -p bin
+javac -d bin src/*.java
+java -cp bin Main
 ```
 
-Do **not work directly in the `main` branch** until the final submission.
+Test player creation, theme selection, all three character types, mission rewards, invalid input, recovery and exit. Capture a real running-program screenshot at `screenshots/final-project.png`.
 
----
+## Week 4 — Game Logic and State Management
 
-# Weekly Development Process
+**Branch:** `week4-game-logic`
 
-Detailed instructions for the GitHub workflow are located here:
-```docs/github-survival-guide.md```
+Characters start with 100 health, level 1, and 0 XP. Option 4 starts a mission with a selected character. Exploration costs 20 health and awards 50 XP; Elite Challenge requires 75 power, costs 40 health and awards 100 XP. Every 100 XP increases the character's level. Completed missions are counted, and option 8 restores health to 100. Invalid selections and insufficient health prevent state changes. All progress is held in memory during the current run.
 
-This guide walks you through:
+### Test procedure
 
-• forking  
-• cloning  
-• creating branches  
-• committing code  
-• pushing to GitHub  
+1. Create a Warrior with power 80 using option 5.
+2. Choose option 4, character 1, mission 1. Expect health 80, XP 50, level 1, one completed mission.
+3. Repeat exploration. Expect health 60, XP 0, level 2, two completed missions.
+4. Choose Elite Challenge. Expect health 20, XP 0, level 3, three completed missions.
+5. Try Elite Challenge again; expect rejection and unchanged stats.
+6. Choose option 8 and character 1; expect health 100.
+7. Choose option 6 to view progress. Capture actual console evidence at `screenshots/week4-progress.png`.
 
----
+## Week 3 — Inheritance and Polymorphism
 
-# Important Starter Code Notes
+**Branch:** `week3-collections`
 
-You may **add new classes and methods as needed**, but you should NOT:
+- Warrior, Hacker, and Explorer extend Character and override specialAbility().
+- Menu option 5 accepts name, power, and character type.
+- Menu option 6 displays each subclass's unique ability through parent references in ArrayList<Character>.
+- Warrior: Power Strike; Hacker: System Breach; Explorer: Treasure Scan.
 
-- remove `Main.java`
-- remove `Game.java`
-- rename existing starter files
-- delete the starter structure
+### Validation
 
-Your job is to **extend the system**, not rebuild it.
+Create three characters using option 5, choosing a different type each time. Select option 6 and confirm that all three abilities and the total count appear. Select 7 to exit. Save an actual screenshot at screenshots/week3-progress.png.
 
----
+## Week 2 — Classes and Objects Foundation
 
-# Submit Your Deliverable in Canvas
+**Branch:** `week2-core-actions`
 
-Your Canvas submission must include:
+Week 2 introduces object-oriented programming and collection management:
 
-- GitHub repository link 
-  - Screenshots of the program running should be available in the screenshots folder
-  - Please name the screenshots appropriately
-    
-- Branch name used for the deliverable  
-- Short description of your progress  
+- `Character` objects created with a constructor accepting a name and power level.
+- Private character fields (`name`, `power`) with getters and setters.
+- An `ArrayList<Character>` in `Game` that stores multiple characters during a run.
+- Menu option **5** creates a character and validates that power is nonnegative.
+- Menu option **6** displays saved characters and their total count.
+- Existing player and theme features remain available.
 
-Example submission:
-```
-Repository:
-https://github.com/yourusername/java-final-project
+### Main menu
 
-Branch:
-week1-structure
+| Option | Action |
+|---|---|
+| 1 | Create Player |
+| 2 | Choose Game Theme |
+| 3 | View Player |
+| 4 | Start Mission |
+| 5 | Create Character |
+| 6 | View Characters |
+| 7 | Exit |
+| 8 | Recover Character |
+| 9 | View Inventory |
 
-Description:
-Created main menu and game loop.
-Added GameMode class.
-Program compiles and runs.
-```
+### Week 2 historical example output
 
----
+```text
+Enter your choice: 5
+Enter character name: Warrior
+Enter character power (0 or higher): 80
+Character created: Character: Warrior | Power: 80
 
-# Commit Expectations
+Enter your choice: 5
+Enter character name: Mage
+Enter character power (0 or higher): 95
+Character created: Character: Mage | Power: 95
 
-Your repository should show **consistent progress throughout the week**.
-
-Minimum commits per week:
-```**3 commits**```
-
-Example commit history:
-- Created project structure
-- Added Player class
-- Implemented game loop
-
-
-Avoid committing everything at the last minute.
-
-GitHub should show the **development process**, not just the final result.
-
----
-
-# Recommended Folder Structure
-```
-src/ → Java source files
-docs/ → design notes and reflections
-screenshots/ → screenshots of your progress
+Enter your choice: 6
+========================================
+SAVED CHARACTERS
+========================================
+1. Character: Warrior | Power: 80
+2. Character: Mage | Power: 95
+Total characters: 2
 ```
 
----
+The character list is stored **in memory only** and resets when the program exits.
 
-# Running the Program
+## Week 1 — Foundation
 
-To run the project:
+The starter project established the entry point, a console menu, player creation, and theme selection. Players can choose **Fantasy Dungeon**, **Cyber Hacker**, or **Space Explorer**. The original Week 1 Start Action option displayed a theme-based introductory message; Week 4 replaces it with missions.
 
-1. Open the project in Eclipse
-2. Locate `Main.java`
-3. Run the program
+## Source files
 
-The application should launch in the console.
+| File | Responsibility |
+|---|---|
+| `Main.java` | Starts the game |
+| `Game.java` | Menu, input flow, player management, and character collection |
+| `Character.java` | Character fields, constructor, accessors, and summary |
+| `Warrior.java`, `Hacker.java`, `Explorer.java` | Character subclasses with unique abilities |
+| `Player.java` | Player name, level, and selected game mode |
+| `GameMode.java` | Available game themes |
+| `Mission.java` | Mission title, health cost, XP reward, and execution |
+| `Utils.java` | Reusable input validation and console formatting |
 
----
+## Running the project
 
-# Final Submission
+1. Open the existing **EpicFinalProject-Starter** project in Eclipse.
+2. Keep all `.java` files together in `src` (the default package), as in the current project.
+3. Right-click `Main.java` and choose **Run As → Java Application**.
+4. Select option 1 to create a player, or option 5 to create characters.
+5. Select option 6 to display saved characters; select 7 to exit.
 
-Your final submission must include:
+Alternatively, from a terminal with a JDK installed, run from the directory containing the source files:
 
-- Completed project in the `main` branch  
-- Final screenshot or demo in the screenshots folder
-- All required project features implemented  
+```bash
+javac *.java
+java Main
+```
 
----
+## Week 2 validation and submission
 
+Verified in the Eclipse console: creating **Warrior (80)** and **Mage (95)**, listing both saved characters, reporting `Total characters: 2`, and exiting successfully.
 
+Submission checklist:
 
-Build your project step-by-step, test frequently, and commit your progress regularly.
+- [ ] Work is committed on branch `week2-core-actions`
+- [ ] At least three commits have been made for Week 2
+- [ ] Actual Eclipse screenshot is saved at `screenshots/week2-progress.png`
+- [ ] Branch and screenshot are pushed to GitHub
+- [ ] Canvas submission includes repository link, branch name, screenshot, and a short progress description
 
-Good luck and have fun building your EPIC project.
+### Suggested progress description
+
+> Expanded the Java game to manage Character objects using an ArrayList. Character fields are private and accessible through getters and setters, and characters are constructed from user input. Added menu options to create and display characters. Tested with two characters and confirmed that both appear in the saved-character list.
+
+## Next steps
+
+Future work may expand persistence and additional mission types.

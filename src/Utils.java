@@ -1,4 +1,3 @@
-import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
@@ -34,11 +33,8 @@ public class Utils {
             System.out.print(prompt);
 
             try {
-                int value = input.nextInt();
-                input.nextLine(); // clear leftover newline
-                return value;
-            } catch (InputMismatchException e) {
-                input.nextLine(); // clear invalid input
+                return Integer.parseInt(input.nextLine().trim());
+            } catch (NumberFormatException e) {
                 System.out.println("Invalid input. Please enter a number.");
             }
         }
